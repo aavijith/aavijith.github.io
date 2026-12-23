@@ -1275,6 +1275,20 @@
   <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
 
   <script>
+    console.log('portfolio build 2026-12-23-b');
+    window.addEventListener('error', function (e) {
+      if (!e.message) return;
+      var d = document.getElementById('jsErrBox');
+      if (!d) {
+        d = document.createElement('div');
+        d.id = 'jsErrBox';
+        d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7f1d1d;color:#fff;font:12px/1.4 monospace;padding:8px 10px;white-space:pre-wrap;word-break:break-all;';
+        document.body.appendChild(d);
+      }
+      d.textContent += 'JS error: ' + e.message + ' (line ' + e.lineno + ')\n';
+    });
+  </script>
+  <script>
     const backToTop = document.getElementById('backToTop');
     window.addEventListener('scroll', () => {
       if (window.scrollY > 300) {
@@ -1287,6 +1301,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+  </script>
+  <script>
     // --- Project card spotlight + tilt effect ---
     document.querySelectorAll('.project-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
@@ -1310,6 +1326,8 @@
       });
     });
 
+  </script>
+  <script>
     // --- Magnetic hover effect on social icons ---
     const magnetRadius = 70;
     const magnetStrength = 0.4;
@@ -1332,6 +1350,8 @@
       });
     });
 
+  </script>
+  <script>
     // --- Tic-Tac-Toe (vs computer) ---
     const tttGrid = document.getElementById('tttGrid');
     const tttStatus = document.getElementById('tttStatus');
@@ -1397,7 +1417,9 @@
       const empty = tttBoard.map((v, i) => v ? null : i).filter(v => v !== null);
 
       // Try to win
-      let move = tttFindBestMove('O') ?? tttFindBestMove('X') ?? (empty.includes(4) ? 4 : empty[Math.floor(Math.random() * empty.length)]);
+      let move = tttFindBestMove('O');
+      if (move === null || move === undefined) move = tttFindBestMove('X');
+      if (move === null || move === undefined) move = empty.includes(4) ? 4 : empty[Math.floor(Math.random() * empty.length)];
 
       tttBoard[move] = 'O';
       tttRenderCell(move);
@@ -1436,6 +1458,8 @@
     tttReset.addEventListener('click', buildTTT);
     buildTTT();
 
+  </script>
+  <script>
     // --- Memory Matching Game ---
     const memoryEmojis = ['🐍', '💻', '🌐', '🔧', '📱', '🤖', '🚀', '🎓'];
     const memoryGrid = document.getElementById('memoryGrid');
@@ -1491,28 +1515,4 @@
       if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
 
       card.classList.add('flipped');
-      flippedCards.push({ card, cardData });
-
-      if (flippedCards.length === 2) {
-        moveCount++;
-        memMovesEl.textContent = moveCount;
-        lockBoard = true;
-        const [first, second] = flippedCards;
-
-        if (first.cardData.emoji === second.cardData.emoji) {
-          first.card.classList.add('matched');
-          second.card.classList.add('matched');
-          matchedCount++;
-          memMatchesEl.textContent = matchedCount;
-          flippedCards = [];
-          lockBoard = false;
-
-          if (matchedCount === memoryEmojis.length) {
-            memoryWinEl.classList.add('show');
-          }
-        } else {
-          setTimeout(() => {
-            first.card.classList.remove('flipped');
-            second.card.classList.remove('flipped');
-            flippedCards = [];
-     
+ 
